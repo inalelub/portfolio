@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+
+import personalImage from "../assets/batman.jpg";
+---
+
+<div class="lg:flex lg:flex-col lg:gap-4">
+    <div class="lg:flex lg:justify-between">
+        <div class="content-center space-y-4 lg:max-w-[500px]">
+            <p class="text-sm/7 font-normal">Welcome to this blog template!</p>
+            <p class="text-sm/7 font-normal">It was written using <a class="underline after:content-['_↗']" href="https://astro.build">Astro</a>.</p>
+            <p class="text-sm/7 font-normal">Please try it & tweak it to your hearts content. I have everything about template on the README.</p>
+            <p class="text-sm/7 font-normal">A little about me, I absolutely love <a
+                    class="underline after:content-['_↗']"
+                    href="https://www.chess.com/member/inalelub"
+                    target="_blank">chess</a
+            > (please, challenge me!) and <a
+                    class="underline after:content-['_↗']"
+                    href="https://music.youtube.com/channel/UCciLUwFr15QdiKjxfONgdMw?si=4DnIp0fk1AG9vegF"
+                    target="_blank">music</a
+            >. Oh! I have the picture of batman because my surname is Botman & if you substitute 'o' with 'a' then you have Batman!
+            </p>
+        </div>
+        <div class="hidden lg:block lg:max-h-fit lg:max-w-fit">
+            <Image
+                    src={personalImage}
+                    alt="Your face"
+                    width={450}
+                    height={450}
+                    quality={"max"}
+                    loading={"eager"}
+                    class="rounded"
+            />
+        </div>
+    </div>
+    <div class="hidden lg:block">
+        <ul class="flex justify-center gap-2.5">
+            <li>
+                <a href="https://www.linkedin.com/in/example" target="_blank"
+                ><Icon
+                        name="linkedin"
+                        width="5em"
+                        height="5em"
+                        title="My LinkedIn profile"
+                /></a
+                >
+            </li>
+            <li>
+                <a href="https://www.twitch.tv/example" target="_blank"
+                ><Icon
+                        name="twitch"
+                        width="5em"
+                        height="5em"
+                        title="My Twitch channel"
+                /></a
+                >
+            </li>
+            <li>
+                <a href="https://www.github.com/example" target="_blank"
+                ><Icon
+                        name="github"
+                        width="5em"
+                        height="5em"
+                        title="My GitHub profile"
+                /></a
+                >
+            </li>
+            <li>
+                <a href="https://www.gitlab.com/example" target="_blank"
+                ><Icon
+                        name="gitlab"
+                        width="5em"
+                        height="5em"
+                        title="My GitLab profile"
+                /></a
+                >
+            </li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+    --font-default:
+            "Switzer", "Satoshi", "General Sans", "Clash Display", "Open Sans",
+            "Jetbrains Mono", monospace;
+    --color-oilblack: #0c0c0c;
+}

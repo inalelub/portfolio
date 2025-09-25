@@ -1,0 +1,48 @@
+---
+import Websitelayout from "./WebsiteLayout.astro";
+import Posthead from "../components/PostHead.astro";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+
+dayjs.extend(utc);
+
+const { frontmatter, headings, minutesPlugin, modifiedPlugin } = Astro.props;
+const lastModified = dayjs(modifiedPlugin)
+    .utc()
+    .format("HH:mm:ss DD MMMM YYYY UTC");
+---
+
+<Websitelayout title={frontmatter.title}>
+    <Posthead frontmatter={frontmatter} minutes={minutesPlugin} />
+
+    <hr class="" />
+
+    <div class="mt-6 lg:flex lg:justify-between">
+        <div
+                class="prose prose-p:text-black dark:prose-p:text-stone-300 prose-li:text-black dark:prose-li:text-stone-300 prose-a:text-black dark:prose-a:text-white prose-a:after:content-['_↗'] dark:prose-headings:text-white dark:prose-code:text-white dark:prose-strong:text-white sm:ml-27 lg:ml-0">
+            <slot />
+
+            <p class="hidden text-neutral-500 sm:block dark:text-white">
+                Last updated date on {lastModified}
+            </p>
+        </div>
+
+        <div class="hidden items-end lg:block lg:max-w-[300px]">
+            <aside
+                    class="prose prose-li:list-none prose-a:no-underline prose-a:hover:underline prose-a:hover:text-neutral-500 prose-ul:leading-5 dark:prose-a:text-stone-300 dark:prose-headings:text-white sticky top-24 self-start">
+                <h1 class="text-xl font-bold">Table of Contents</h1>
+                <ul class="font-medium">
+                    {
+                        headings.map((heading) => (
+                                <li class={`depth-${heading.depth} `}>
+                                    <a class="" href={`#${heading.slug}`}>
+                                        {heading.text}
+                                    </a>
+                                </li>
+                        ))
+                    }
+                </ul>
+            </aside>
+        </div>
+    </div>
+</Websitelayout>

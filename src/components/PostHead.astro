@@ -1,0 +1,31 @@
+---
+const { frontmatter, minutes } = Astro.props;
+const formattedDate = new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+}).format(frontmatter.date);
+---
+
+<header class="space-y-3.5 overflow-hidden">
+    <div class="space-x-1 text-sm font-medium text-neutral-500">
+        <span>{formattedDate}</span>
+        <span>&bull;</span>
+        <span>{minutes}</span>
+    </div>
+    <div>
+        <h1 class="text-xl font-bold sm:text-3xl">{frontmatter.title}</h1>
+    </div>
+    <div>
+        <p class="font-medium text-neutral-500">{frontmatter.description}</p>
+    </div>
+    <div class="mb-6 flex gap-2">
+        {
+            frontmatter.tags.map((tag) => (
+                    <span class="rounded bg-neutral-800 px-2 py-1 font-mono text-xs tracking-tight text-neutral-500">
+					{tag}
+				</span>
+            ))
+        }
+    </div>
+</header>

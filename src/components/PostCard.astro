@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props {
+    post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { title, date } = post.data;
+
+// Format the date
+const formattedDate = new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+}).format(date);
+---
+
+<div class="mb-2 py-1">
+    <a class="flex justify-between text-sm" href={`/blog/${post.id}/`}>
+        <h1
+                class="ld:truncate-none max-w-[12rem] truncate sm:max-w-[35rem] lg:max-w-none">
+            {title}
+        </h1>
+        <span class="text-neutral-500">{formattedDate}</span>
+    </a>
+</div>

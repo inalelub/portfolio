@@ -1,0 +1,45 @@
+---
+const currentPath = Astro.url.pathname;
+---
+
+<header
+        class="dark:bg-oilblack sticky top-0 hidden bg-white md:block dark:text-white">
+    <nav class="align-center h-[80px] pt-6">
+        <ul class="flex justify-between text-center">
+            <div class="items-end">
+                <li class="text-3xl font-normal">
+                    <a href="/">Portfolio Template</a>
+                </li>
+            </div>
+            <div class="flex items-start justify-between space-x-5 text-base">
+                <li>
+                    <a
+                            class={`hover:text-neutral-500 decoration-neutral-500 focus:text-neutral-500 ${currentPath === "/thoughts/" ? "text-neutral-500" : ""}`}
+                            href="/blog/">blog</a
+                    >
+                </li>
+            </div>
+        </ul>
+    </nav>
+</header>
+
+<!-- Mobile Header -->
+<header
+        class="dark:bg-oilblack fixed right-0 bottom-0 left-0 bg-white py-8 md:hidden dark:text-white">
+    <nav>
+        <ul class="flex justify-center space-x-3">
+            <li>
+                <a
+                        class={`hover:text-neutral-500 decoration-neutral-500 focus:text-neutral-500 ${currentPath === "/" ? "text-neutral-500" : ""}`}
+                        href="/">about</a
+                >
+            </li>
+            <li>
+                <a
+                        class={`hover:text-neutral-500 decoration-neutral-500 focus:text-neutral-500 ${currentPath === "/thoughts/" ? "text-neutral-500" : ""}`}
+                        href="/blog/">blog</a
+                >
+            </li>
+        </ul>
+    </nav>
+</header>
