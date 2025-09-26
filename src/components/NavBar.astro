@@ -18,6 +18,12 @@ const currentPath = Astro.url.pathname;
                             href="/blog/">blog</a
                     >
                 </li>
+                <li>
+                    <a
+                            class={`hover:text-neutral-500 decoration-neutral-500 focus:text-neutral-500 ${currentPath === "/thoughts/" ? "text-neutral-500" : ""}`}
+                            href="/etc/">etc</a
+                    >
+                </li>
             </div>
         </ul>
     </nav>
@@ -38,6 +44,12 @@ const currentPath = Astro.url.pathname;
                 <a
                         class={`hover:text-neutral-500 decoration-neutral-500 focus:text-neutral-500 ${currentPath === "/thoughts/" ? "text-neutral-500" : ""}`}
                         href="/blog/">blog</a
+                >
+            </li>
+            <li>
+                <a
+                        class={`hover:text-neutral-500 decoration-neutral-500 focus:text-neutral-500 ${currentPath === "/thoughts/" ? "text-neutral-500" : ""}`}
+                        href="/etc/">etc</a
                 >
             </li>
         </ul>

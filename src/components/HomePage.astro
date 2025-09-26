@@ -2,29 +2,30 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 
-import personalImage from "../assets/batman.jpg";
+import image from "../assets/bruce.png";
 ---
 
 <div class="lg:flex lg:flex-col lg:gap-4">
     <div class="lg:flex lg:justify-between">
         <div class="content-center space-y-4 lg:max-w-[500px]">
-            <p class="text-sm/7 font-normal">Welcome to this blog template!</p>
-            <p class="text-sm/7 font-normal">It was written using <a class="underline after:content-['_↗']" href="https://astro.build">Astro</a>.</p>
-            <p class="text-sm/7 font-normal">Please try it & tweak it to your hearts content. I have everything about template on the README.</p>
+            <p class="text-sm/7 font-normal">Welcome to this minimalistic portfolio & blog template!</p>
+            <p class="text-sm/7 font-normal">Built with <a class="underline after:content-['_↗']" href="https://astro.build">Astro</a> & <a class="underline after:content-['_↗']" href="https://tailwindcss.com">TailwindCSS</a> for lightning-fast performance and seamless content management.</p>
+            <p class="text-sm/7 font-normal">This template features responsive design and a complete blog system. Check the README for full customization details.</p>
             <p class="text-sm/7 font-normal">A little about me, I absolutely love <a
                     class="underline after:content-['_↗']"
                     href="https://www.chess.com/member/inalelub"
                     target="_blank">chess</a
-            > (please, challenge me!) and <a
+            > (please, challenge me) and <a
                     class="underline after:content-['_↗']"
                     href="https://music.youtube.com/channel/UCciLUwFr15QdiKjxfONgdMw?si=4DnIp0fk1AG9vegF"
                     target="_blank">music</a
-            >. Oh! I have the picture of batman because my surname is Botman & if you substitute 'o' with 'a' then you have Batman!
+            >. 
             </p>
+            <p class="text-sm/7 font-normal">Enjoy!</p>
         </div>
         <div class="hidden lg:block lg:max-h-fit lg:max-w-fit">
             <Image
-                    src={personalImage}
+                    src={image}
                     alt="Your face"
                     width={450}
                     height={450}

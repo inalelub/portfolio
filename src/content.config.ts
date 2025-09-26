@@ -10,8 +10,7 @@ const blog = defineCollection({
         description: z.string(),
         draft: z.boolean(),
         category: z.string(),
-        tags: z.array(z.string()),
-        heroImage: z.string(),
+        tags: z.array(z.string())
     }),
 });
 
